@@ -1,0 +1,106 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Bid Upload",
+        "nodeCategory": "input",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "bid_validation_coordinator",
+        "type": "Agent",
+        "label": "Bid Validation Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "6970515e1d92f5e2dd228404",
+        "position": { "x": 400, "y": 200 }
+      },
+      {
+        "id": "normalizer_agent",
+        "type": "Agent",
+        "label": "The Normalizer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69705114d6d0dcaec1115d88",
+        "position": { "x": 400, "y": 350 }
+      },
+      {
+        "id": "quant_agent",
+        "type": "Agent",
+        "label": "The Quant Agent",
+        "nodeCategory": "agent",
+        "agent_id": "697051361d92f5e2dd2283fc",
+        "position": { "x": 400, "y": 500 }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Validation Report",
+        "nodeCategory": "end",
+        "position": { "x": 700, "y": 350 }
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "bid_validation_coordinator",
+        "id": "edge-1"
+      },
+      {
+        "source": "bid_validation_coordinator",
+        "target": "normalizer_agent",
+        "id": "edge-2"
+      },
+      {
+        "source": "bid_validation_coordinator",
+        "target": "quant_agent",
+        "id": "edge-3"
+      },
+      {
+        "source": "normalizer_agent",
+        "target": "output_node",
+        "id": "edge-4"
+      },
+      {
+        "source": "quant_agent",
+        "target": "output_node",
+        "id": "edge-5"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "69705114d6d0dcaec1115d88",
+      "name": "The Normalizer Agent",
+      "type": "sub-agent",
+      "description": "Ingests bid CSV, maps raw item descriptions to canonical items using pgvector semantic similarity, tags items as Installed (SY/LF units) or Material (TON/GAL units), flags items with low confidence matches (< 0.85 similarity) as 'PENDING_REVIEW' and inserts them into a separate `review_queue` table.",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "provider": "OpenAI"
+    },
+    {
+      "agent_id": "697051361d92f5e2dd2283fc",
+      "name": "The Quant Agent",
+      "type": "sub-agent",
+      "description": "Determines fair value by generating and executing Python/SQL code to calculate statistics. It does not perform arithmetic inference. It retrieves the dataset and runs a distinct `calculate_bollinger_bands` function to derive the 12-month Moving Average and Standard Deviation.",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "provider": "OpenAI"
+    },
+    {
+      "agent_id": "6970515e1d92f5e2dd228404",
+      "name": "Bid Validation Coordinator",
+      "type": "manager",
+      "description": "Orchestrates the bid validation pipeline by receiving uploaded CSV, coordinating between Normalizer and Quant agents, and aggregating final traffic light report with confidence scores.",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "provider": "OpenAI",
+      "managed_agents": [
+        "69705114d6d0dcaec1115d88",
+        "697051361d92f5e2dd2283fc"
+      ]
+    }
+  ],
+  "application": "GetBidTabs - Highway Bid Validator",
+  "created_at": "2026-01-21T00:00:00Z"
+}

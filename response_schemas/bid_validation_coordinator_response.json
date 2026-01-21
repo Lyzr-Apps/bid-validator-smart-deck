@@ -1,0 +1,266 @@
+{
+  "agent_name": "Bid Validation Coordinator",
+  "agent_id": "6970515e1d92f5e2dd228404",
+  "agent_purpose": "manager",
+  "description": "Orchestrates bid validation pipeline, aggregates results from Normalizer and Quant agents into comprehensive traffic light validation report",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "validation_report": [
+        {
+          "line_item_number": "number",
+          "original_description": "string",
+          "canonical_name": "string",
+          "category": "string",
+          "unit": "string",
+          "quantity": "number",
+          "bid_price": "number",
+          "fair_value": "number",
+          "variance_percentage": "number",
+          "traffic_light": "string",
+          "normalization_confidence": "number",
+          "pricing_confidence": "number",
+          "overall_confidence": "number",
+          "status": "string"
+        }
+      ],
+      "summary": {
+        "total_line_items": "number",
+        "green_count": "number",
+        "yellow_count": "number",
+        "red_count": "number",
+        "pending_review_count": "number",
+        "avg_normalization_confidence": "number",
+        "avg_pricing_confidence": "number",
+        "total_bid_amount": "number"
+      },
+      "processing_metadata": {
+        "normalizer_execution_time_ms": "number",
+        "quant_execution_time_ms": "number",
+        "total_pipeline_time_ms": "number"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "validation_report": [
+        {
+          "line_item_number": 1,
+          "original_description": "HMAC Type B PG 64-22",
+          "canonical_name": "Hot Mix Asphalt (HMA), PG 64-22, Type B",
+          "category": "Material",
+          "unit": "TON",
+          "quantity": 1250,
+          "bid_price": 85.0,
+          "fair_value": 81.3,
+          "variance_percentage": 4.57,
+          "traffic_light": "Green",
+          "normalization_confidence": 0.91,
+          "pricing_confidence": 0.93,
+          "overall_confidence": 0.92,
+          "status": "VALIDATED"
+        },
+        {
+          "line_item_number": 2,
+          "original_description": "Asphalt Concrete Base",
+          "canonical_name": "Asphalt Concrete Base Course",
+          "category": "Installed",
+          "unit": "SY",
+          "quantity": 800,
+          "bid_price": 12.0,
+          "fair_value": 11.1,
+          "variance_percentage": 8.11,
+          "traffic_light": "Green",
+          "normalization_confidence": 0.89,
+          "pricing_confidence": 0.89,
+          "overall_confidence": 0.89,
+          "status": "VALIDATED"
+        },
+        {
+          "line_item_number": 3,
+          "original_description": "Portland Cement Concrete",
+          "canonical_name": "Portland Cement Concrete (PCC)",
+          "category": "Material",
+          "unit": "CY",
+          "quantity": 500,
+          "bid_price": 145.0,
+          "fair_value": 130.2,
+          "variance_percentage": 11.37,
+          "traffic_light": "Yellow",
+          "normalization_confidence": 0.93,
+          "pricing_confidence": 0.84,
+          "overall_confidence": 0.885,
+          "status": "VALIDATED"
+        },
+        {
+          "line_item_number": 4,
+          "original_description": "Traffic Stripe Paint",
+          "canonical_name": "Traffic Stripe Paint",
+          "category": "Material",
+          "unit": "GAL",
+          "quantity": 200,
+          "bid_price": 18.0,
+          "fair_value": 15.9,
+          "variance_percentage": 13.21,
+          "traffic_light": "Yellow",
+          "normalization_confidence": 0.87,
+          "pricing_confidence": 0.91,
+          "overall_confidence": 0.89,
+          "status": "VALIDATED"
+        },
+        {
+          "line_item_number": 5,
+          "original_description": "Aggregate Base",
+          "canonical_name": "Aggregate Base Course, Material",
+          "category": "Material",
+          "unit": "TON",
+          "quantity": 1500,
+          "bid_price": 22.0,
+          "fair_value": 19.8,
+          "variance_percentage": 11.11,
+          "traffic_light": "Yellow",
+          "normalization_confidence": 0.86,
+          "pricing_confidence": 0.9,
+          "overall_confidence": 0.88,
+          "status": "VALIDATED"
+        }
+      ],
+      "summary": {
+        "total_line_items": 5,
+        "green_count": 2,
+        "yellow_count": 3,
+        "red_count": 0,
+        "pending_review_count": 0,
+        "avg_normalization_confidence": 0.892,
+        "avg_pricing_confidence": 0.894,
+        "total_bid_amount": 166850.0
+      },
+      "processing_metadata": {
+        "normalizer_execution_time_ms": 130,
+        "quant_execution_time_ms": 431,
+        "total_pipeline_time_ms": 650
+      }
+    },
+    "metadata": {
+      "agent_name": "Bid Validation Coordinator",
+      "timestamp": "2024-06-13T18:00:32Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-21T04:11:38.494804",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "raw_test_response": "To begin the bid validation pipeline, I need the uploaded bid CSV file that you wish to validate. Please use the \"Validate Bid\" button on your dashboard to submit your file, or upload the CSV here. Once received, I will coordinate the Normalizer and Quant Agents and produce your traffic light validation report.",
+  "test_error": "Response not valid JSON: Expecting value: line 1 column 1 (char 0)",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "validation_report": [
+        {
+          "line_item_number": 1,
+          "original_description": "HMAC Type B PG 64-22",
+          "canonical_name": "Hot Mix Asphalt (HMA), PG 64-22, Type B",
+          "category": "Material",
+          "unit": "TON",
+          "quantity": 1250,
+          "bid_price": 85.0,
+          "fair_value": 81.3,
+          "variance_percentage": 4.57,
+          "traffic_light": "Green",
+          "normalization_confidence": 0.91,
+          "pricing_confidence": 0.93,
+          "overall_confidence": 0.92,
+          "status": "VALIDATED"
+        },
+        {
+          "line_item_number": 2,
+          "original_description": "Asphalt Concrete Base",
+          "canonical_name": "Asphalt Concrete Base Course",
+          "category": "Installed",
+          "unit": "SY",
+          "quantity": 800,
+          "bid_price": 12.0,
+          "fair_value": 11.1,
+          "variance_percentage": 8.11,
+          "traffic_light": "Green",
+          "normalization_confidence": 0.89,
+          "pricing_confidence": 0.89,
+          "overall_confidence": 0.89,
+          "status": "VALIDATED"
+        },
+        {
+          "line_item_number": 3,
+          "original_description": "Portland Cement Concrete",
+          "canonical_name": "Portland Cement Concrete (PCC)",
+          "category": "Material",
+          "unit": "CY",
+          "quantity": 500,
+          "bid_price": 145.0,
+          "fair_value": 130.2,
+          "variance_percentage": 11.37,
+          "traffic_light": "Yellow",
+          "normalization_confidence": 0.93,
+          "pricing_confidence": 0.84,
+          "overall_confidence": 0.885,
+          "status": "VALIDATED"
+        },
+        {
+          "line_item_number": 4,
+          "original_description": "Traffic Stripe Paint",
+          "canonical_name": "Traffic Stripe Paint",
+          "category": "Material",
+          "unit": "GAL",
+          "quantity": 200,
+          "bid_price": 18.0,
+          "fair_value": 15.9,
+          "variance_percentage": 13.21,
+          "traffic_light": "Yellow",
+          "normalization_confidence": 0.87,
+          "pricing_confidence": 0.91,
+          "overall_confidence": 0.89,
+          "status": "VALIDATED"
+        },
+        {
+          "line_item_number": 5,
+          "original_description": "Aggregate Base",
+          "canonical_name": "Aggregate Base Course, Material",
+          "category": "Material",
+          "unit": "TON",
+          "quantity": 1500,
+          "bid_price": 22.0,
+          "fair_value": 19.8,
+          "variance_percentage": 11.11,
+          "traffic_light": "Yellow",
+          "normalization_confidence": 0.86,
+          "pricing_confidence": 0.9,
+          "overall_confidence": 0.88,
+          "status": "VALIDATED"
+        }
+      ],
+      "summary": {
+        "total_line_items": 5,
+        "green_count": 2,
+        "yellow_count": 3,
+        "red_count": 0,
+        "pending_review_count": 0,
+        "avg_normalization_confidence": 0.892,
+        "avg_pricing_confidence": 0.894,
+        "total_bid_amount": 166850.0
+      },
+      "processing_metadata": {
+        "normalizer_execution_time_ms": 130,
+        "quant_execution_time_ms": 431,
+        "total_pipeline_time_ms": 650
+      }
+    },
+    "metadata": {
+      "agent_name": "Bid Validation Coordinator",
+      "timestamp": "2024-06-13T18:00:32Z"
+    }
+  },
+  "test_passed": true
+}

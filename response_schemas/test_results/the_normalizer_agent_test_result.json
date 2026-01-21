@@ -1,0 +1,36 @@
+{
+  "agent_name": "The Normalizer Agent",
+  "agent_id": "69705114d6d0dcaec1115d88",
+  "test_message": "User uploaded CSV with line item: 'HMAC Type B PG 64-22, Quantity: 1250, Unit: TON, Price: 85.00'. Please normalize this bid item and match it to canonical item database.",
+  "expected_purpose": "parser",
+  "timestamp": "2026-01-21T04:10:31.229081",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "normalized_items": [
+        {
+          "original_description": "HMAC Type B PG 64-22",
+          "canonical_item_id": "asphalt_mix_type_b_pg64_22",
+          "canonical_name": "Hot Mix Asphalt (HMA) Type B, PG 64-22",
+          "category": "Material",
+          "unit": "TON",
+          "confidence_score": 0.92,
+          "status": "MATCHED"
+        }
+      ],
+      "summary": {
+        "total_items": 1,
+        "matched_items": 1,
+        "pending_review": 0,
+        "avg_confidence": 0.92
+      }
+    },
+    "metadata": {
+      "agent_name": "The Normalizer Agent",
+      "timestamp": "2024-06-12T23:48:20Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"normalized_items\": [\n      {\n        \"original_description\": \"HMAC Type B PG 64-22\",\n        \"canonical_item_id\": \"asphalt_mix_type_b_pg64_22\",\n        \"canonical_name\": \"Hot Mix Asphalt (HMA) Type B, PG 64-22\",\n        \"category\": \"Material\",\n        \"unit\": \"TON\",\n        \"confidence_score\": 0.92,\n        \"status\": \"MATCHED\"\n      }\n    ],\n    \"summary\": {\n      \"total_items\": 1,\n      \"matched_items\": 1,\n      \"pending_review\": 0,\n      \"avg_confidence\": 0.92\n    }\n  },\n  \"metadata\": {\n    \"agent_name\": \"The Normalizer Agent\",\n    \"timestamp\": \"2024-06-12T23:48:20Z\"\n  }\n}"
+}

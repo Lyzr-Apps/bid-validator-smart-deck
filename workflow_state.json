@@ -1,0 +1,97 @@
+{
+  "workflow_created": true,
+  "agents": [
+    {
+      "name": "The Normalizer Agent",
+      "agent_id": "69705114d6d0dcaec1115d88",
+      "type": "sub-agent",
+      "role": "Semantic Data Normalizer",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "response_schema_file": "response_schemas/the_normalizer_agent_response.json"
+    },
+    {
+      "name": "The Quant Agent",
+      "agent_id": "697051361d92f5e2dd2283fc",
+      "type": "sub-agent",
+      "role": "Statistical Analysis Code Generator",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "response_schema_file": "response_schemas/the_quant_agent_response.json"
+    },
+    {
+      "name": "Bid Validation Coordinator",
+      "agent_id": "6970515e1d92f5e2dd228404",
+      "type": "manager",
+      "role": "Bid Validation Pipeline Orchestrator",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "managed_agents": [
+        "69705114d6d0dcaec1115d88",
+        "697051361d92f5e2dd2283fc"
+      ],
+      "response_schema_file": "response_schemas/bid_validation_coordinator_response.json"
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Bid Upload",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "bid_validation_coordinator",
+        "type": "Agent",
+        "label": "Bid Validation Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "6970515e1d92f5e2dd228404"
+      },
+      {
+        "id": "normalizer_agent",
+        "type": "Agent",
+        "label": "The Normalizer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69705114d6d0dcaec1115d88"
+      },
+      {
+        "id": "quant_agent",
+        "type": "Agent",
+        "label": "The Quant Agent",
+        "nodeCategory": "agent",
+        "agent_id": "697051361d92f5e2dd2283fc"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Validation Report",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "bid_validation_coordinator"
+      },
+      {
+        "source": "bid_validation_coordinator",
+        "target": "normalizer_agent"
+      },
+      {
+        "source": "bid_validation_coordinator",
+        "target": "quant_agent"
+      },
+      {
+        "source": "normalizer_agent",
+        "target": "output_node"
+      },
+      {
+        "source": "quant_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "created_at": "2026-01-21T00:00:00Z",
+  "application": "GetBidTabs - Highway Bid Validator"
+}

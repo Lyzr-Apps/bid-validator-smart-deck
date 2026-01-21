@@ -1,0 +1,149 @@
+{
+  "agent_name": "The Quant Agent",
+  "agent_id": "697051361d92f5e2dd2283fc",
+  "agent_purpose": "analyzer",
+  "description": "Generates and executes code to calculate Bollinger Bands statistics with traffic light scoring (Green/Yellow/Red) and variance percentages for bid price validation",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "item_scores": [
+        {
+          "canonical_item_id": "string",
+          "canonical_name": "string",
+          "bid_price": "number",
+          "fair_value_ma": "number",
+          "std_deviation": "number",
+          "variance_percentage": "number",
+          "traffic_light": "string",
+          "confidence_level": "number",
+          "data_points_used": "number",
+          "adjustments_applied": [
+            "string"
+          ]
+        }
+      ],
+      "summary": {
+        "total_items_analyzed": "number",
+        "green_count": "number",
+        "yellow_count": "number",
+        "red_count": "number",
+        "avg_variance": "number"
+      },
+      "code_executed": {
+        "function_name": "string",
+        "parameters": {
+          "canonical_item_id": "string",
+          "bid_price": "number",
+          "rolling_window_months": "number",
+          "district_normalization": "boolean",
+          "project_size_clustering": "boolean",
+          "recency_weighting": "boolean",
+          "outlier_filtering": "string"
+        },
+        "execution_time_ms": "number"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "item_scores": [
+        {
+          "canonical_item_id": "HMAC_TY_B_PG64-22",
+          "canonical_name": "HMAC TY B PG64-22",
+          "bid_price": 85.0,
+          "fair_value_ma": 82.4,
+          "std_deviation": 3.2,
+          "variance_percentage": 3.16,
+          "traffic_light": "Green",
+          "confidence_level": 0.93,
+          "data_points_used": 167,
+          "adjustments_applied": [
+            "district_pricing",
+            "recency_weighting",
+            "outlier_filtering"
+          ]
+        }
+      ],
+      "summary": {
+        "total_items_analyzed": 1,
+        "green_count": 1,
+        "yellow_count": 0,
+        "red_count": 0,
+        "avg_variance": 3.16
+      },
+      "code_executed": {
+        "function_name": "calculate_bollinger_bands",
+        "parameters": {
+          "canonical_item_id": "HMAC_TY_B_PG64-22",
+          "bid_price": 85.0,
+          "rolling_window_months": 12,
+          "district_normalization": true,
+          "project_size_clustering": true,
+          "recency_weighting": true,
+          "outlier_filtering": "3_sigma"
+        },
+        "execution_time_ms": 313
+      }
+    },
+    "metadata": {
+      "agent_name": "The Quant Agent",
+      "timestamp": "2024-06-12T14:46:34Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-21T04:10:45.983999",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "item_scores": [
+        {
+          "canonical_item_id": "HMAC_TY_B_PG64-22",
+          "canonical_name": "HMAC TY B PG64-22",
+          "bid_price": 85.0,
+          "fair_value_ma": 82.4,
+          "std_deviation": 3.2,
+          "variance_percentage": 3.16,
+          "traffic_light": "Green",
+          "confidence_level": 0.93,
+          "data_points_used": 167,
+          "adjustments_applied": [
+            "district_pricing",
+            "recency_weighting",
+            "outlier_filtering"
+          ]
+        }
+      ],
+      "summary": {
+        "total_items_analyzed": 1,
+        "green_count": 1,
+        "yellow_count": 0,
+        "red_count": 0,
+        "avg_variance": 3.16
+      },
+      "code_executed": {
+        "function_name": "calculate_bollinger_bands",
+        "parameters": {
+          "canonical_item_id": "HMAC_TY_B_PG64-22",
+          "bid_price": 85.0,
+          "rolling_window_months": 12,
+          "district_normalization": true,
+          "project_size_clustering": true,
+          "recency_weighting": true,
+          "outlier_filtering": "3_sigma"
+        },
+        "execution_time_ms": 313
+      }
+    },
+    "metadata": {
+      "agent_name": "The Quant Agent",
+      "timestamp": "2024-06-12T14:46:34Z"
+    }
+  },
+  "test_passed": true
+}

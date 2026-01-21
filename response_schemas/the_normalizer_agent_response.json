@@ -1,0 +1,88 @@
+{
+  "agent_name": "The Normalizer Agent",
+  "agent_id": "69705114d6d0dcaec1115d88",
+  "agent_purpose": "parser",
+  "description": "Maps raw bid item descriptions to canonical items using semantic similarity, returns normalized items with confidence scores and categorization",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "normalized_items": [
+        {
+          "original_description": "string",
+          "canonical_item_id": "string",
+          "canonical_name": "string",
+          "category": "string",
+          "unit": "string",
+          "confidence_score": "number",
+          "status": "string"
+        }
+      ],
+      "summary": {
+        "total_items": "number",
+        "matched_items": "number",
+        "pending_review": "number",
+        "avg_confidence": "number"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "normalized_items": [
+        {
+          "original_description": "HMAC Type B PG 64-22",
+          "canonical_item_id": "asphalt_mix_type_b_pg64_22",
+          "canonical_name": "Hot Mix Asphalt (HMA) Type B, PG 64-22",
+          "category": "Material",
+          "unit": "TON",
+          "confidence_score": 0.92,
+          "status": "MATCHED"
+        }
+      ],
+      "summary": {
+        "total_items": 1,
+        "matched_items": 1,
+        "pending_review": 0,
+        "avg_confidence": 0.92
+      }
+    },
+    "metadata": {
+      "agent_name": "The Normalizer Agent",
+      "timestamp": "2024-06-12T23:48:20Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-21T04:10:31.229710",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "normalized_items": [
+        {
+          "original_description": "HMAC Type B PG 64-22",
+          "canonical_item_id": "asphalt_mix_type_b_pg64_22",
+          "canonical_name": "Hot Mix Asphalt (HMA) Type B, PG 64-22",
+          "category": "Material",
+          "unit": "TON",
+          "confidence_score": 0.92,
+          "status": "MATCHED"
+        }
+      ],
+      "summary": {
+        "total_items": 1,
+        "matched_items": 1,
+        "pending_review": 0,
+        "avg_confidence": 0.92
+      }
+    },
+    "metadata": {
+      "agent_name": "The Normalizer Agent",
+      "timestamp": "2024-06-12T23:48:20Z"
+    }
+  },
+  "test_passed": true
+}
